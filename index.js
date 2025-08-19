@@ -2188,12 +2188,14 @@ const storage = multer.diskStorage({
 const upload = multer({ storage: storage })
 
 // Upload endpoint for img
-app.use('/images', express.static('upload/images'))
+app.use('/images', express.static('upload/images'));
+
 app.post("/upload", upload.single('product'), (req, res) => {
-    res.json({
-        success: 1,
-        image_url: `http://localhost:${port}/images/${req.file.filename}`
-    });
+  const baseUrl = `${req.protocol}://${req.get('host')}`;
+  res.json({
+    success: 1,
+    image_url: `${baseUrl}/images/${req.file.filename}`
+  });
 });
 // Enhanced Schema for creating products with all e-commerce features
 const productSchema = new mongoose.Schema({
